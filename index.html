@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conecta Empleo · Tu desarrollo profesional en un solo lugar</title>
+  <meta name="description" content="Empleos, prácticas, cursos y orientación para cada etapa de tu carrera.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Conecta Empleo, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">CE</span> CONECTA EMPLEO
+      </a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <button type="button" data-a11y="text-lg" aria-pressed="false">A+ <span class="long">Texto grande</span></button>
+        <button type="button" data-a11y="high-contrast" aria-pressed="false">◐ <span class="long">Alto contraste</span></button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="estudiantes.html#ofertas">Ofertas</a></li>
+        <li><button type="button" data-open="saved">Guardados <span class="badge-count" data-saved-count>0</span></button></li>
+        <li><button type="button" data-open="profile">Perfil</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <h1>Tu próxima oportunidad, en un solo lugar</h1>
+      <p>Empleos, prácticas, cursos y mentorías reunidos y explicados con lenguaje claro. Elige tu situación y te mostramos lo que de verdad encaja contigo.</p>
+    </section>
+
+    <h2 class="section-title">¿Qué buscas hoy?</h2>
+    <div class="segment-grid">
+      <a class="card segment-card" href="estudiantes.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <h3>Mi primer empleo</h3>
+        <p class="ai-why">Estudiantes y recién egresados</p>
+        <ul>
+          <li>Prácticas sin experiencia</li>
+          <li>Requisitos y cursos sugeridos</li>
+          <li>Guardados con fecha de cierre</li>
+        </ul>
+        <span class="btn btn-primary">Empezar</span>
+      </a>
+      <a class="card segment-card" href="profesionales.html">
+        <span class="emoji" aria-hidden="true">💼</span>
+        <h3>Comparar y crecer</h3>
+        <p class="ai-why">Profesionales con experiencia</p>
+        <ul>
+          <li>Comparador de ofertas</li>
+          <li>Recomendaciones explicadas</li>
+          <li>Estado de tus postulaciones</li>
+        </ul>
+        <span class="btn btn-primary">Comparar</span>
+      </a>
+      <a class="card segment-card" href="cambio-sector.html">
+        <span class="emoji" aria-hidden="true">🔄</span>
+        <h3>Cambiar de sector</h3>
+        <p class="ai-why">Personas en transición laboral</p>
+        <ul>
+          <li>Habilidades transferibles</li>
+          <li>Sectores y puestos compatibles</li>
+          <li>Cursos para la transición</li>
+        </ul>
+        <span class="btn btn-primary">Explorar</span>
+      </a>
+    </div>
+
+    <section class="card" style="margin-top:1.5rem">
+      <h2 style="font-size:1.1rem">🔒 Tus datos, bajo tu control</h2>
+      <p class="ai-why" style="margin-top:.35rem">Tú decides quién ve tu CV y tus documentos. La IA de Conecta Empleo solo sugiere: puedes ver por qué recomienda algo, cambiar los criterios o desactivarla cuando quieras.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span>Conecta Empleo · Propuesta UX/UI · HCI for UX Design</span><span>Datos de ejemplo con fines académicos</span></div>
+  </footer>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

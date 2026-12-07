@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi primera oportunidad · Conecta Empleo</title>
+  <meta name="description" content="Prácticas y empleos sin experiencia para estudiantes y recién egresados.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="estudiantes">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Conecta Empleo, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">CE</span> CONECTA EMPLEO
+      </a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <button type="button" data-a11y="text-lg" aria-pressed="false">A+ <span class="long">Texto grande</span></button>
+        <button type="button" data-a11y="high-contrast" aria-pressed="false">◐ <span class="long">Alto contraste</span></button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#ofertas" aria-current="page">Ofertas</a></li>
+        <li><button type="button" data-open="saved">Guardados <span class="badge-count" data-saved-count>0</span></button></li>
+        <li><button type="button" data-open="profile">Perfil</button></li>
+      </ul>
+    </nav>
+    <nav class="segment-bar" aria-label="Elige tu perfil">
+      <ul>
+        <li><a href="estudiantes.html" aria-current="page">🎓 Primer empleo</a></li>
+        <li><a href="profesionales.html">💼 Comparar y crecer</a></li>
+        <li><a href="cambio-sector.html">🔄 Cambiar de sector</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h1 class="page-title">Mi primera oportunidad</h1>
+    <p class="page-sub">Prácticas y empleos para estudiantes y recién egresados, sin pedirte años de experiencia.</p>
+
+    <!-- Filtros siempre visibles: reconocimiento antes que recuerdo -->
+    <form class="card filters" id="filtros" aria-label="Filtrar ofertas">
+      <div class="field">
+        <label for="f-exp">Experiencia</label>
+        <select id="f-exp" name="exp">
+          <option value="sin" selected>Sin experiencia</option>
+          <option value="menos1">Menos de 1 año</option>
+          <option value="todas">Todas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-mod">Modalidad</label>
+        <select id="f-mod" name="mod">
+          <option value="todas" selected>Todas</option>
+          <option value="Presencial">Presencial</option>
+          <option value="Híbrido">Híbrido</option>
+          <option value="Remoto">Remoto</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">🔍 Buscar</button>
+    </form>
+
+    <h2 class="section-title" id="ofertas">Ofertas para ti</h2>
+    <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+    <div class="stack" id="offer-list">
+      <!-- Las tarjetas se generan desde js/app.js (datos de ejemplo) -->
+    </div>
+
+    <h2 class="section-title sr-only">Asistente de IA</h2>
+    <!-- Asistente IA: habilidades y cursos (simulación) -->
+    <section class="card ai-card" data-ai="seg1" aria-labelledby="ai1-title" style="margin-top:1rem">
+      <div class="ai-head">
+        <h2 class="ai-title" id="ai1-title"><span class="ai-icon" aria-hidden="true">✦</span> ASISTENTE IA</h2>
+        <span class="ai-badge">Simulación de IA · tú decides</span>
+      </div>
+      <div data-ai-on>
+        <p class="ai-question">¿Qué habilidades necesitas?</p>
+        <p class="ai-why">Compara los requisitos de las ofertas con tu perfil y te sugiere qué aprender.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="ai1-run">Ver sugerencias</button>
+        </div>
+        <div class="ai-result" id="ai1-result" aria-live="polite"></div>
+      </div>
+      <div class="ai-controls">
+        <button type="button" class="btn-ghost btn" data-open="edit-profile">Editar perfil</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" class="btn-ghost btn" data-ai-toggle>Desactivar IA</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cursos-title" style="margin-top:1rem">
+      <h2 id="cursos-title" style="font-size:1.2rem">Cursos sugeridos</h2>
+      <p class="ai-why">Cursos cortos y gratuitos para cumplir requisitos frecuentes de prácticas.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="toggle-cursos" aria-expanded="false" aria-controls="lista-cursos">Explorar cursos</button>
+      </div>
+      <div class="course-list" id="lista-cursos" hidden></div>
+    </section>
+
+    <!-- Guardados + recordatorio de fecha límite -->
+    <section class="card" aria-labelledby="guardados-title" style="margin-top:1rem" id="guardados">
+      <h2 id="guardados-title" style="font-size:1.2rem">Guardados</h2>
+      <p class="ai-why">Tus ofertas guardadas con su fecha de cierre, para que no se te pase ninguna.</p>
+      <ul class="saved-list" data-saved-list></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span>Conecta Empleo · Propuesta UX/UI · HCI for UX Design</span><span>Datos de ejemplo con fines académicos</span></div>
+  </footer>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

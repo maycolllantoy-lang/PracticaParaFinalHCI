@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explora un nuevo sector · Conecta Empleo</title>
+  <meta name="description" content="Descubre sectores compatibles con tus habilidades actuales y los cursos para dar el salto.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="cambio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Conecta Empleo, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">CE</span> CONECTA EMPLEO
+      </a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <button type="button" data-a11y="text-lg" aria-pressed="false">A+ <span class="long">Texto grande</span></button>
+        <button type="button" data-a11y="high-contrast" aria-pressed="false">◐ <span class="long">Alto contraste</span></button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#ofertas" aria-current="page">Ofertas</a></li>
+        <li><button type="button" data-open="saved">Guardados <span class="badge-count" data-saved-count>0</span></button></li>
+        <li><button type="button" data-open="profile">Perfil</button></li>
+      </ul>
+    </nav>
+    <nav class="segment-bar" aria-label="Elige tu perfil">
+      <ul>
+        <li><a href="estudiantes.html">🎓 Primer empleo</a></li>
+        <li><a href="profesionales.html">💼 Comparar y crecer</a></li>
+        <li><a href="cambio-sector.html" aria-current="page">🔄 Cambiar de sector</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h1 class="page-title">Explora un nuevo sector</h1>
+    <p class="page-sub">Partimos de lo que ya sabes hacer para mostrarte sectores y puestos donde puedes aprovecharlo.</p>
+
+    <!-- Mis habilidades (editable) -->
+    <section class="card" aria-labelledby="skills-title" id="skills-card">
+      <h2 id="skills-title" style="font-size:1.1rem">Mis habilidades</h2>
+      <div class="skills" id="skills-view"></div>
+      <div id="skills-edit" hidden>
+        <p class="ai-why">Quita las que no apliquen o añade nuevas. Los cambios actualizan las sugerencias.</p>
+        <div class="skill-add">
+          <label class="sr-only" for="skill-input">Nueva habilidad</label>
+          <input type="text" id="skill-input" placeholder="Ej.: atención al cliente" list="skill-suggest" autocomplete="off">
+          <datalist id="skill-suggest">
+            <option value="Organización"><option value="Excel"><option value="Atención al cliente">
+            <option value="Redacción"><option value="Análisis de datos"><option value="Negociación">
+            <option value="Trabajo en equipo"><option value="Ventas">
+          </datalist>
+          <button type="button" class="btn" id="skill-add-btn">Añadir</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="skills-save">Guardar cambios</button>
+          <button type="button" class="btn" id="skills-cancel">Cancelar</button>
+        </div>
+      </div>
+      <div class="link-row" id="skills-edit-link">
+        <button type="button" class="btn btn-ghost" id="skills-edit-btn">✎ Editar habilidades</button>
+      </div>
+    </section>
+
+    <!-- Asistente IA: habilidades transferibles (explicable) -->
+    <section class="card ai-card" data-ai="seg3" aria-labelledby="ai3-title" style="margin-top:1rem">
+      <div class="ai-head">
+        <h2 class="ai-title" id="ai3-title"><span class="ai-icon" aria-hidden="true">✦</span> ASISTENTE IA</h2>
+        <span class="ai-badge">Simulación de IA · tú decides</span>
+      </div>
+      <div data-ai-on>
+        <p class="ai-question">Sector compatible: <strong id="ai3-sector">logística</strong></p>
+        <p class="ai-why">¿Por qué? <span id="ai3-why">Organización y datos</span></p>
+        <div class="meter" aria-hidden="true" style="margin-top:.6rem"><span id="ai3-meter" style="width:70%"></span></div>
+        <p class="ai-why" id="ai3-conf" style="margin-top:.25rem"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="ai3-explain" aria-expanded="false" aria-controls="ai3-detail">Ver explicación</button>
+          <button type="button" class="btn" data-open="sector-prefs">Cambiar preferencias</button>
+        </div>
+        <div class="ai-result" id="ai3-detail" hidden></div>
+      </div>
+      <div class="ai-controls">
+        <button type="button" class="btn-ghost btn" data-ai-toggle>Desactivar IA</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>Sugerencia: tú decides.</span>
+        <span class="sep" aria-hidden="true" id="ai3-discard-sep">|</span>
+        <button type="button" class="btn-ghost btn" id="ai3-discard">Descartar sugerencia</button>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="ofertas">Oportunidades en <span id="sector-label">logística</span></h2>
+    <div class="stack" id="offer-list"></div>
+
+    <section class="card" aria-labelledby="curso3-title" style="margin-top:1rem">
+      <h2 id="curso3-title" style="font-size:1.2rem">Fortalece tus habilidades</h2>
+      <p class="meta" style="margin-top:.3rem">Curso: <strong id="curso3-name">Introducción a logística</strong></p>
+      <div class="actions">
+        <button type="button" class="btn" id="curso3-toggle" aria-expanded="false" aria-controls="curso3-detail">Ver curso</button>
+      </div>
+      <div id="curso3-detail" hidden style="margin-top:.75rem"></div>
+    </section>
+
+    <section class="card privacy-card" aria-labelledby="priv-title" style="margin-top:1rem">
+      <p id="priv-title"><span aria-hidden="true">🔒</span> Privacidad: controla tus datos</p>
+      <button type="button" class="btn" data-open="privacy">Gestionar privacidad</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span>Conecta Empleo · Propuesta UX/UI · HCI for UX Design</span><span>Datos de ejemplo con fines académicos</span></div>
+  </footer>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
